@@ -1,0 +1,307 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p4_tbl",
+  "position": {
+    "x": 16,
+    "y": 134,
+    "z": 7000,
+    "height": 574,
+    "width": 1248,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_estados"
+                    }
+                  },
+                  "Property": "state"
+                }
+              },
+              "queryRef": "dim_estados.state",
+              "nativeQueryRef": "state"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_estados"
+                    }
+                  },
+                  "Property": "state_abbr"
+                }
+              },
+              "queryRef": "dim_estados.state_abbr",
+              "nativeQueryRef": "state_abbr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_estados"
+                    }
+                  },
+                  "Property": "regiao_pt"
+                }
+              },
+              "queryRef": "dim_estados.regiao_pt",
+              "nativeQueryRef": "regiao_pt"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Total Mortes Arma de Fogo"
+                }
+              },
+              "queryRef": "_Medidas.Total Mortes Arma de Fogo",
+              "nativeQueryRef": "Total Mortes Arma de Fogo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "KPI 1 - Taxa Mortes Arma (100 mil)"
+                }
+              },
+              "queryRef": "_Medidas.KPI 1 - Taxa Mortes Arma (100 mil)",
+              "nativeQueryRef": "KPI 1 - Taxa Mortes Arma (100 mil)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "KPI 1 - Status"
+                }
+              },
+              "queryRef": "_Medidas.KPI 1 - Status",
+              "nativeQueryRef": "KPI 1 - Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "KPI 2 - % Suicidios nas Mortes"
+                }
+              },
+              "queryRef": "_Medidas.KPI 2 - % Suicidios nas Mortes",
+              "nativeQueryRef": "KPI 2 - % Suicidios nas Mortes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "KPI 2 - Taxa Suicidios (100 mil)"
+                }
+              },
+              "queryRef": "_Medidas.KPI 2 - Taxa Suicidios (100 mil)",
+              "nativeQueryRef": "KPI 2 - Taxa Suicidios (100 mil)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "KPI 3 - Taxa Homicidios (100 mil)"
+                }
+              },
+              "queryRef": "_Medidas.KPI 3 - Taxa Homicidios (100 mil)",
+              "nativeQueryRef": "KPI 3 - Taxa Homicidios (100 mil)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Grupo Estado (Homicidio vs Media)"
+                }
+              },
+              "queryRef": "_Medidas.Grupo Estado (Homicidio vs Media)",
+              "nativeQueryRef": "Grupo Estado (Homicidio vs Media)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Grupo Estado (Disparidade)"
+                }
+              },
+              "queryRef": "_Medidas.Grupo Estado (Disparidade)",
+              "nativeQueryRef": "Grupo Estado (Disparidade)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "KPI 5 - Variacao Anual Taxa (YoY %)"
+                }
+              },
+              "queryRef": "_Medidas.KPI 5 - Variacao Anual Taxa (YoY %)",
+              "nativeQueryRef": "KPI 5 - Variacao Anual Taxa (YoY %)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "KPI 5 - Tendencia Estado"
+                }
+              },
+              "queryRef": "_Medidas.KPI 5 - Tendencia Estado",
+              "nativeQueryRef": "KPI 5 - Tendencia Estado"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabela Detalhada por Estado — Todos os 5 KPIs e Status dos OKRs'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6L"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE3EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

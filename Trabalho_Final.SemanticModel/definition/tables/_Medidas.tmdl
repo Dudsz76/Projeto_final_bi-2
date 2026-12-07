@@ -1,0 +1,756 @@
+table _Medidas
+	lineageTag: a1000001-0000-4000-8000-000000000001
+
+	/// Ordem cronológica do período selecionado (ou último período disponível)
+	measure 'Periodo Atual Ordem' = MAX(dim_periodo[period_order])
+		formatString: 0
+		isHidden
+		displayFolder: 00. Base & Contexto
+		lineageTag: a1000101-0000-4000-8000-000000000001
+
+	/// Rótulo do período ativo nos cards e análises
+	measure 'Periodo Atual Label' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			CALCULATE(
+				MAX(dim_periodo[period_label]),
+				FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+			)
+		displayFolder: 00. Base & Contexto
+		lineageTag: a1000102-0000-4000-8000-000000000001
+
+	/// Subtítulo dinâmico indicando o período de referência dos KPIs e OKRs
+	measure 'Subtitulo Periodo Ativo' = "Período de Referência: " & [Periodo Atual Label] & " | Fonte: CDC / NCHS"
+		displayFolder: 00. Base & Contexto
+		lineageTag: a1000103-0000-4000-8000-000000000001
+
+	/// Total de mortes por arma de fogo no período selecionado
+	measure 'Total Mortes Arma de Fogo' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			CALCULATE(
+				SUM(fato_deaths_state_year[firearm_deaths]),
+				FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+			)
+		formatString: #,##0
+		displayFolder: 00. Base & Contexto
+		lineageTag: a1000104-0000-4000-8000-000000000001
+
+	/// Total de suicídios por arma de fogo no período selecionado
+	measure 'Total Suicidios Arma' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			CALCULATE(
+				SUM(fato_deaths_state_year[firearm_suicides]),
+				FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+			)
+		formatString: #,##0
+		displayFolder: 00. Base & Contexto
+		lineageTag: a1000105-0000-4000-8000-000000000001
+
+	/// Total de homicídios por arma de fogo no período selecionado
+	measure 'Total Homicidios Arma' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			CALCULATE(
+				SUM(fato_deaths_state_year[firearm_homicides]),
+				FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+			)
+		formatString: #,##0
+		displayFolder: 00. Base & Contexto
+		lineageTag: a1000106-0000-4000-8000-000000000001
+
+	/// Total de outras mortes por arma de fogo (acidental, intervenção legal, indeterminada)
+	measure 'Total Outras Mortes Arma' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			CALCULATE(
+				SUM(fato_deaths_state_year[other_firearm_deaths]),
+				FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+			)
+		formatString: #,##0
+		displayFolder: 00. Base & Contexto
+		lineageTag: a1000107-0000-4000-8000-000000000001
+
+	/// População estimada agregada dos estados no período selecionado
+	measure 'Populacao Estimada' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			CALCULATE(
+				SUM(fato_deaths_state_year[population_est]),
+				FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+			)
+		formatString: #,##0
+		displayFolder: 00. Base & Contexto
+		lineageTag: a1000108-0000-4000-8000-000000000001
+
+	measure 'Populacao Estimada Suicidios' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			CALCULATE(
+				SUM(fato_deaths_state_year[population_est]),
+				FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord),
+				NOT ISBLANK(fato_deaths_state_year[firearm_suicides])
+			)
+		formatString: #,##0
+		isHidden
+		displayFolder: 00. Base & Contexto
+		lineageTag: a1000109-0000-4000-8000-000000000001
+
+	measure 'Populacao Estimada Homicidios' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			CALCULATE(
+				SUM(fato_deaths_state_year[population_est]),
+				FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord),
+				NOT ISBLANK(fato_deaths_state_year[firearm_homicides])
+			)
+		formatString: #,##0
+		isHidden
+		displayFolder: 00. Base & Contexto
+		lineageTag: a1000110-0000-4000-8000-000000000001
+
+	/// KPI 1: (Total de mortes por arma de fogo / População) x 100.000
+	measure 'KPI 1 - Taxa Mortes Arma (100 mil)' = DIVIDE([Total Mortes Arma de Fogo], [Populacao Estimada]) * 100000
+		formatString: 0.00
+		displayFolder: 01. KPI 1 - Taxa Total
+		lineageTag: a1000201-0000-4000-8000-000000000001
+
+	/// Meta de longo prazo do KPI 1: faixa de 10 a 11 por 100 mil (ponto médio 10,50)
+	measure 'KPI 1 - Meta Faixa 2019 (100 mil)' = 10.5
+		formatString: 0.00
+		displayFolder: 01. KPI 1 - Taxa Total
+		lineageTag: a1000202-0000-4000-8000-000000000001
+
+	/// Meta anual progressiva do KPI 1: redução de 10% sobre o período anterior
+	measure 'KPI 1 - Meta Anual (-10% a.a.)' =
+			VAR _prev = [Taxa Mortes Periodo Anterior]
+			RETURN
+			IF(NOT ISBLANK(_prev), _prev * 0.9)
+		formatString: 0.00
+		displayFolder: 01. KPI 1 - Taxa Total
+		lineageTag: a1000203-0000-4000-8000-000000000001
+
+	/// Diferença da taxa atual em relação à meta de 10,50 por 100 mil
+	measure 'KPI 1 - Distancia da Meta' =
+			VAR _atual = [KPI 1 - Taxa Mortes Arma (100 mil)]
+			RETURN
+			IF(NOT ISBLANK(_atual), _atual - 10.5)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 01. KPI 1 - Taxa Total
+		lineageTag: a1000204-0000-4000-8000-000000000001
+
+	/// Status do KPI 1 frente à faixa meta (10 a 11 por 100 mil)
+	measure 'KPI 1 - Status' =
+			VAR _v = [KPI 1 - Taxa Mortes Arma (100 mil)]
+			RETURN
+			IF(
+				ISBLANK(_v),
+				BLANK(),
+				IF(_v <= 11.0, "Na Meta (10-11)", IF(_v <= 12.5, "Em Transição", "Acima da Meta"))
+			)
+		displayFolder: 01. KPI 1 - Taxa Total
+		lineageTag: a1000205-0000-4000-8000-000000000001
+
+	/// KPI 2: (Mortes por arma de fogo com intenção suicídio / Total de mortes por arma) x 100
+	measure 'KPI 2 - % Suicidios nas Mortes' = DIVIDE([Total Suicidios Arma], [Total Mortes Arma de Fogo])
+		formatString: 0.0%
+		displayFolder: 02. KPI 2 - Suicídios
+		lineageTag: a1000301-0000-4000-8000-000000000001
+
+	/// Taxa de suicídios por arma de fogo por 100 mil habitantes
+	measure 'KPI 2 - Taxa Suicidios (100 mil)' = DIVIDE([Total Suicidios Arma], [Populacao Estimada Suicidios]) * 100000
+		formatString: 0.00
+		displayFolder: 02. KPI 2 - Suicídios
+		lineageTag: a1000302-0000-4000-8000-000000000001
+
+	/// Taxa de suicídios por arma há 24 meses (2 períodos anteriores)
+	measure 'KPI 2 - Taxa Suicidios 24m Atras' =
+			VAR _ord = [Periodo Atual Ordem] - 2
+			RETURN
+			IF(
+				_ord >= 1,
+				CALCULATE(
+					[KPI 2 - Taxa Suicidios (100 mil)],
+					FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+				)
+			)
+		formatString: 0.00
+		displayFolder: 02. KPI 2 - Suicídios
+		lineageTag: a1000303-0000-4000-8000-000000000001
+
+	/// Meta de redução de 10% na taxa de suicídios em 24 meses
+	measure 'KPI 2 - Meta Taxa Suicidios (-10% em 24m)' =
+			VAR _base = [KPI 2 - Taxa Suicidios 24m Atras]
+			RETURN
+			IF(NOT ISBLANK(_base), _base * 0.9)
+		formatString: 0.00
+		displayFolder: 02. KPI 2 - Suicídios
+		lineageTag: a1000304-0000-4000-8000-000000000001
+
+	/// Variação percentual da taxa de suicídios em 24 meses
+	measure 'KPI 2 - Variacao Suicidios 24m (%)' =
+			VAR _base = [KPI 2 - Taxa Suicidios 24m Atras]
+			RETURN
+			DIVIDE([KPI 2 - Taxa Suicidios (100 mil)] - _base, _base)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. KPI 2 - Suicídios
+		lineageTag: a1000305-0000-4000-8000-000000000001
+
+	/// KPI 3: (Mortes por arma de fogo com intenção homicídio / População) x 100.000
+	measure 'KPI 3 - Taxa Homicidios (100 mil)' = DIVIDE([Total Homicidios Arma], [Populacao Estimada Homicidios]) * 100000
+		formatString: 0.00
+		displayFolder: 03. KPI 3 - Homicídios
+		lineageTag: a1000401-0000-4000-8000-000000000001
+
+	/// Proporção de homicídios no total de mortes por arma de fogo
+	measure 'KPI 3 - % Homicidios nas Mortes' = DIVIDE([Total Homicidios Arma], [Total Mortes Arma de Fogo])
+		formatString: 0.0%
+		displayFolder: 03. KPI 3 - Homicídios
+		lineageTag: a1000402-0000-4000-8000-000000000001
+
+	/// Média nacional ponderada da taxa de homicídios por arma de fogo no período
+	measure 'KPI 3 - Media Nacional Homicidios (100 mil)' = CALCULATE([KPI 3 - Taxa Homicidios (100 mil)], ALL(dim_estados))
+		formatString: 0.00
+		displayFolder: 03. KPI 3 - Homicídios
+		lineageTag: a1000403-0000-4000-8000-000000000001
+
+	/// Taxa ponderada de homicídios apenas nos estados acima da média nacional do período
+	measure 'KPI 3 - Taxa Homicidios Estados Acima Media' =
+			VAR _ord = [Periodo Atual Ordem]
+			VAR _nat = [KPI 3 - Media Nacional Homicidios (100 mil)]
+			VAR _statesAbove =
+				FILTER(
+					ALL(dim_estados[state_abbr]),
+					VAR _stRate =
+						CALCULATE(
+							[KPI 3 - Taxa Homicidios (100 mil)],
+							FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+						)
+					RETURN
+					NOT ISBLANK(_stRate) && _stRate > _nat
+				)
+			VAR _hom =
+				CALCULATE(
+					SUM(fato_deaths_state_year[firearm_homicides]),
+					FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord),
+					_statesAbove
+				)
+			VAR _pop =
+				CALCULATE(
+					SUM(fato_deaths_state_year[population_est]),
+					FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord),
+					NOT ISBLANK(fato_deaths_state_year[firearm_homicides]),
+					_statesAbove
+				)
+			RETURN
+			DIVIDE(_hom, _pop) * 100000
+		formatString: 0.00
+		displayFolder: 03. KPI 3 - Homicídios
+		lineageTag: a1000404-0000-4000-8000-000000000001
+
+	/// Quantidade de estados com taxa de homicídio acima da média nacional
+	measure 'KPI 3 - Qtd Estados Acima da Media' =
+			VAR _ord = [Periodo Atual Ordem]
+			VAR _nat = [KPI 3 - Media Nacional Homicidios (100 mil)]
+			RETURN
+			COUNTROWS(
+				FILTER(
+					ALL(dim_estados[state_abbr]),
+					VAR _stRate =
+						CALCULATE(
+							[KPI 3 - Taxa Homicidios (100 mil)],
+							FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+						)
+					RETURN
+					NOT ISBLANK(_stRate) && _stRate > _nat
+				)
+			)
+		formatString: 0
+		displayFolder: 03. KPI 3 - Homicídios
+		lineageTag: a1000405-0000-4000-8000-000000000001
+
+	/// Taxa de homicídios dos estados acima da média há 36 meses (3 períodos anteriores)
+	measure 'KPI 3 - Taxa Acima Media 36m Atras' =
+			VAR _ord = [Periodo Atual Ordem] - 3
+			RETURN
+			IF(
+				_ord >= 1,
+				CALCULATE(
+					[KPI 3 - Taxa Homicidios Estados Acima Media],
+					FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+				)
+			)
+		formatString: 0.00
+		displayFolder: 03. KPI 3 - Homicídios
+		lineageTag: a1000406-0000-4000-8000-000000000001
+
+	/// Meta de redução de 15% em 36 meses nos estados acima da média nacional
+	measure 'KPI 3 - Meta (-15% em 36m)' =
+			VAR _base = [KPI 3 - Taxa Acima Media 36m Atras]
+			RETURN
+			IF(NOT ISBLANK(_base), _base * 0.85)
+		formatString: 0.00
+		displayFolder: 03. KPI 3 - Homicídios
+		lineageTag: a1000407-0000-4000-8000-000000000001
+
+	/// Variação percentual em 36 meses nos estados acima da média nacional
+	measure 'KPI 3 - Variacao Acima Media 36m (%)' =
+			VAR _base = [KPI 3 - Taxa Acima Media 36m Atras]
+			RETURN
+			DIVIDE([KPI 3 - Taxa Homicidios Estados Acima Media] - _base, _base)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03. KPI 3 - Homicídios
+		lineageTag: a1000408-0000-4000-8000-000000000001
+
+	/// Classificação do estado em relação à média nacional de homicídios
+	measure 'Grupo Estado (Homicidio vs Media)' =
+			VAR _st = [KPI 3 - Taxa Homicidios (100 mil)]
+			VAR _nat = [KPI 3 - Media Nacional Homicidios (100 mil)]
+			RETURN
+			IF(
+				ISBLANK(_st),
+				"Suprimido",
+				IF(_st > _nat, "Acima da Média Nacional", "Abaixo/Na Média")
+			)
+		displayFolder: 03. KPI 3 - Homicídios
+		lineageTag: a1000409-0000-4000-8000-000000000001
+
+	/// Média da taxa de mortalidade dos 10 estados com maior taxa no período
+	measure 'KPI 4 - Media Top 10 Estados' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			AVERAGEX(
+				TOPN(
+					10,
+					FILTER(
+						ALL(dim_estados[state_abbr]),
+						NOT ISBLANK(
+							CALCULATE(
+								[KPI 1 - Taxa Mortes Arma (100 mil)],
+								FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+							)
+						)
+					),
+					CALCULATE(
+						[KPI 1 - Taxa Mortes Arma (100 mil)],
+						FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+					),
+					DESC
+				),
+				CALCULATE(
+					[KPI 1 - Taxa Mortes Arma (100 mil)],
+					FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+				)
+			)
+		formatString: 0.00
+		displayFolder: 04. KPI 4 - Disparidade Estadual
+		lineageTag: a1000501-0000-4000-8000-000000000001
+
+	/// Média da taxa de mortalidade dos 10 estados com menor taxa no período
+	measure 'KPI 4 - Media Bottom 10 Estados' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			AVERAGEX(
+				TOPN(
+					10,
+					FILTER(
+						ALL(dim_estados[state_abbr]),
+						NOT ISBLANK(
+							CALCULATE(
+								[KPI 1 - Taxa Mortes Arma (100 mil)],
+								FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+							)
+						)
+					),
+					CALCULATE(
+						[KPI 1 - Taxa Mortes Arma (100 mil)],
+						FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+					),
+					ASC
+				),
+				CALCULATE(
+					[KPI 1 - Taxa Mortes Arma (100 mil)],
+					FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+				)
+			)
+		formatString: 0.00
+		displayFolder: 04. KPI 4 - Disparidade Estadual
+		lineageTag: a1000502-0000-4000-8000-000000000001
+
+	/// KPI 4: Média Top 10 estados / Média Bottom 10 estados
+	measure 'KPI 4 - Indice Disparidade Estadual' = DIVIDE([KPI 4 - Media Top 10 Estados], [KPI 4 - Media Bottom 10 Estados])
+		formatString: 0.00"x"
+		displayFolder: 04. KPI 4 - Disparidade Estadual
+		lineageTag: a1000503-0000-4000-8000-000000000001
+
+	/// Meta de redução de 20% em 5 anos em relação ao nível de 2019
+	measure 'KPI 4 - Meta 5 Anos (-20% vs 2019)' =
+			VAR _base2019 =
+				CALCULATE(
+					[KPI 4 - Indice Disparidade Estadual],
+					FILTER(ALL(dim_periodo), dim_periodo[period_order] = 1)
+				)
+			RETURN
+			_base2019 * 0.8
+		formatString: 0.00"x"
+		displayFolder: 04. KPI 4 - Disparidade Estadual
+		lineageTag: a1000504-0000-4000-8000-000000000001
+
+	/// Meta alvo do OKR 1 KR1 (2,50x)
+	measure 'KPI 4 - Meta OKR 1 (2,50x)' = 2.5
+		formatString: 0.00"x"
+		displayFolder: 04. KPI 4 - Disparidade Estadual
+		lineageTag: a1000505-0000-4000-8000-000000000001
+
+	/// Classificação do estado nos grupos Top 10, Bottom 10 ou Intermediário no período
+	measure 'Grupo Estado (Disparidade)' =
+			VAR _ord = [Periodo Atual Ordem]
+			VAR _st = [KPI 1 - Taxa Mortes Arma (100 mil)]
+			VAR _rkDesc =
+				RANKX(
+					ALL(dim_estados[state_abbr]),
+					CALCULATE(
+						[KPI 1 - Taxa Mortes Arma (100 mil)],
+						FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+					),
+					,
+					DESC,
+					Dense
+				)
+			VAR _rkAsc =
+				RANKX(
+					ALL(dim_estados[state_abbr]),
+					CALCULATE(
+						[KPI 1 - Taxa Mortes Arma (100 mil)],
+						FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+					),
+					,
+					ASC,
+					Dense
+				)
+			RETURN
+			IF(
+				ISBLANK(_st),
+				BLANK(),
+				IF(_rkDesc <= 10, "Top 10 (Maior Taxa)", IF(_rkAsc <= 10, "Bottom 10 (Menor Taxa)", "Intermediários"))
+			)
+		displayFolder: 04. KPI 4 - Disparidade Estadual
+		lineageTag: a1000506-0000-4000-8000-000000000001
+
+	/// Taxa de mortes no período imediatamente anterior
+	measure 'Taxa Mortes Periodo Anterior' =
+			VAR _ord = [Periodo Atual Ordem] - 1
+			RETURN
+			IF(
+				_ord >= 1,
+				CALCULATE(
+					[KPI 1 - Taxa Mortes Arma (100 mil)],
+					FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+				)
+			)
+		formatString: 0.00
+		displayFolder: 05. KPI 5 - Variação Anual (YoY)
+		lineageTag: a1000601-0000-4000-8000-000000000001
+
+	/// KPI 5: ((Taxa atual - Taxa anterior) / Taxa anterior) x 100
+	measure 'KPI 5 - Variacao Anual Taxa (YoY %)' =
+			VAR _prev = [Taxa Mortes Periodo Anterior]
+			RETURN
+			DIVIDE([KPI 1 - Taxa Mortes Arma (100 mil)] - _prev, _prev)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 05. KPI 5 - Variação Anual (YoY)
+		lineageTag: a1000602-0000-4000-8000-000000000001
+
+	/// Quantidade de estados com variação anual negativa (queda da taxa)
+	measure 'KPI 5 - Qtd Estados em Queda (YoY)' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			IF(
+				_ord > 1,
+				COUNTROWS(
+					FILTER(
+						ALL(dim_estados[state_abbr]),
+						VAR _yoy =
+							CALCULATE(
+								[KPI 5 - Variacao Anual Taxa (YoY %)],
+								FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+							)
+						RETURN
+						NOT ISBLANK(_yoy) && _yoy < 0
+					)
+				)
+			)
+		formatString: 0
+		displayFolder: 05. KPI 5 - Variação Anual (YoY)
+		lineageTag: a1000603-0000-4000-8000-000000000001
+
+	/// Quantidade de estados avaliados na comparação YoY
+	measure 'KPI 5 - Qtd Estados Avaliados (YoY)' =
+			VAR _ord = [Periodo Atual Ordem]
+			RETURN
+			IF(
+				_ord > 1,
+				COUNTROWS(
+					FILTER(
+						ALL(dim_estados[state_abbr]),
+						NOT ISBLANK(
+							CALCULATE(
+								[KPI 5 - Variacao Anual Taxa (YoY %)],
+								FILTER(ALL(dim_periodo), dim_periodo[period_order] = _ord)
+							)
+						)
+					)
+				)
+			)
+		formatString: 0
+		displayFolder: 05. KPI 5 - Variação Anual (YoY)
+		lineageTag: a1000604-0000-4000-8000-000000000001
+
+	/// Percentual de estados com variação YoY negativa (Meta >= 80%)
+	measure 'KPI 5 - % Estados em Queda (YoY)' = DIVIDE([KPI 5 - Qtd Estados em Queda (YoY)], [KPI 5 - Qtd Estados Avaliados (YoY)])
+		formatString: 0.0%
+		displayFolder: 05. KPI 5 - Variação Anual (YoY)
+		lineageTag: a1000605-0000-4000-8000-000000000001
+
+	/// Meta do KPI 5 e OKR 1 KR2: 80% dos estados com variação anual negativa
+	measure 'KPI 5 - Meta (% Estados em Queda)' = 0.8
+		formatString: 0.0%
+		displayFolder: 05. KPI 5 - Variação Anual (YoY)
+		lineageTag: a1000606-0000-4000-8000-000000000001
+
+	/// Status direcional YoY por estado
+	measure 'KPI 5 - Tendencia Estado' =
+			VAR _yoy = [KPI 5 - Variacao Anual Taxa (YoY %)]
+			RETURN
+			IF(
+				ISBLANK(_yoy),
+				"Sem Base Anterior",
+				IF(_yoy < 0, "Em Queda (Melhora)", IF(_yoy > 0, "Em Alta (Piora)", "Estável"))
+			)
+		displayFolder: 05. KPI 5 - Variação Anual (YoY)
+		lineageTag: a1000607-0000-4000-8000-000000000001
+
+	/// OKR 1 KR1: Razão atual de disparidade (Meta: 2,50x)
+	measure 'OKR 1 KR1 - Atual' = [KPI 4 - Indice Disparidade Estadual]
+		formatString: 0.00"x"
+		displayFolder: 06. OKR 1 - Equidade entre Estados
+		lineageTag: a1000701-0000-4000-8000-000000000001
+
+	measure 'OKR 1 KR1 - Meta' = 2.5
+		formatString: 0.00"x"
+		displayFolder: 06. OKR 1 - Equidade entre Estados
+		lineageTag: a1000702-0000-4000-8000-000000000001
+
+	measure 'OKR 1 KR1 - Gap para Meta' =
+			VAR _v = [KPI 4 - Indice Disparidade Estadual]
+			RETURN
+			IF(NOT ISBLANK(_v), _v - 2.5)
+		formatString: +0.00"x";-0.00"x";0.00"x"
+		displayFolder: 06. OKR 1 - Equidade entre Estados
+		lineageTag: a1000703-0000-4000-8000-000000000001
+
+	measure 'OKR 1 KR1 - Progresso (%)' =
+			VAR _atual = [KPI 4 - Indice Disparidade Estadual]
+			RETURN
+			IF(NOT ISBLANK(_atual), MIN(1, MAX(0, DIVIDE(2.5, _atual))))
+		formatString: 0.0%
+		displayFolder: 06. OKR 1 - Equidade entre Estados
+		lineageTag: a1000704-0000-4000-8000-000000000001
+
+	measure 'OKR 1 KR1 - Status' =
+			VAR _atual = [KPI 4 - Indice Disparidade Estadual]
+			RETURN
+			IF(
+				ISBLANK(_atual),
+				BLANK(),
+				IF(_atual <= 2.5, "Atingido", IF(_atual <= 3.0, "Em Progresso", "Fora da Meta"))
+			)
+		displayFolder: 06. OKR 1 - Equidade entre Estados
+		lineageTag: a1000705-0000-4000-8000-000000000001
+
+	/// OKR 1 KR2: % de estados com variação YoY negativa (Meta: 80%)
+	measure 'OKR 1 KR2 - Atual' = [KPI 5 - % Estados em Queda (YoY)]
+		formatString: 0.0%
+		displayFolder: 06. OKR 1 - Equidade entre Estados
+		lineageTag: a1000706-0000-4000-8000-000000000001
+
+	measure 'OKR 1 KR2 - Meta' = 0.8
+		formatString: 0.0%
+		displayFolder: 06. OKR 1 - Equidade entre Estados
+		lineageTag: a1000707-0000-4000-8000-000000000001
+
+	measure 'OKR 1 KR2 - Progresso (%)' =
+			VAR _atual = [KPI 5 - % Estados em Queda (YoY)]
+			RETURN
+			IF(NOT ISBLANK(_atual), MIN(1, MAX(0, DIVIDE(_atual, 0.8))))
+		formatString: 0.0%
+		displayFolder: 06. OKR 1 - Equidade entre Estados
+		lineageTag: a1000708-0000-4000-8000-000000000001
+
+	measure 'OKR 1 KR2 - Status' =
+			VAR _v = [KPI 5 - % Estados em Queda (YoY)]
+			RETURN
+			IF(
+				ISBLANK(_v),
+				BLANK(),
+				IF(_v >= 0.8, "Atingido", IF(_v >= 0.65, "Próximo da Meta", "Fora da Meta"))
+			)
+		displayFolder: 06. OKR 1 - Equidade entre Estados
+		lineageTag: a1000709-0000-4000-8000-000000000001
+
+	/// OKR 2 KR1: Reduzir em 10% a taxa de suicídios em 24 meses
+	measure 'OKR 2 KR1 - Variacao 24m (%)' = [KPI 2 - Variacao Suicidios 24m (%)]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 07. OKR 2 - Foco na Causa Principal
+		lineageTag: a1000801-0000-4000-8000-000000000001
+
+	measure 'OKR 2 KR1 - Meta (%)' = -0.1
+		formatString: 0.0%
+		displayFolder: 07. OKR 2 - Foco na Causa Principal
+		lineageTag: a1000802-0000-4000-8000-000000000001
+
+	measure 'OKR 2 KR1 - Progresso (%)' =
+			VAR _var = [KPI 2 - Variacao Suicidios 24m (%)]
+			RETURN
+			IF(NOT ISBLANK(_var), MIN(1, MAX(0, DIVIDE(-_var, 0.1))))
+		formatString: 0.0%
+		displayFolder: 07. OKR 2 - Foco na Causa Principal
+		lineageTag: a1000803-0000-4000-8000-000000000001
+
+	measure 'OKR 2 KR1 - Status' =
+			VAR _var = [KPI 2 - Variacao Suicidios 24m (%)]
+			RETURN
+			IF(
+				ISBLANK(_var),
+				BLANK(),
+				IF(_var <= -0.1, "Atingido", IF(_var < 0, "Em Queda (Insuficiente)", "Em Alta (Crítico)"))
+			)
+		displayFolder: 07. OKR 2 - Foco na Causa Principal
+		lineageTag: a1000804-0000-4000-8000-000000000001
+
+	/// OKR 2 KR2: Reduzir em 15% a taxa de homicídios nos estados acima da média em 36 meses
+	measure 'OKR 2 KR2 - Variacao 36m (%)' = [KPI 3 - Variacao Acima Media 36m (%)]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 07. OKR 2 - Foco na Causa Principal
+		lineageTag: a1000805-0000-4000-8000-000000000001
+
+	measure 'OKR 2 KR2 - Meta (%)' = -0.15
+		formatString: 0.0%
+		displayFolder: 07. OKR 2 - Foco na Causa Principal
+		lineageTag: a1000806-0000-4000-8000-000000000001
+
+	measure 'OKR 2 KR2 - Progresso (%)' =
+			VAR _var = [KPI 3 - Variacao Acima Media 36m (%)]
+			RETURN
+			IF(NOT ISBLANK(_var), MIN(1, MAX(0, DIVIDE(-_var, 0.15))))
+		formatString: 0.0%
+		displayFolder: 07. OKR 2 - Foco na Causa Principal
+		lineageTag: a1000807-0000-4000-8000-000000000001
+
+	measure 'OKR 2 KR2 - Status' =
+			VAR _var = [KPI 3 - Variacao Acima Media 36m (%)]
+			RETURN
+			IF(
+				ISBLANK(_var),
+				BLANK(),
+				IF(_var <= -0.15, "Atingido", IF(_var < 0, "Em Progresso", "Fora da Meta"))
+			)
+		displayFolder: 07. OKR 2 - Foco na Causa Principal
+		lineageTag: a1000808-0000-4000-8000-000000000001
+
+	/// Série histórica nacional (1999-2025) - Total de mortes (All sex / All ages / All race)
+	measure 'Historico Nacional Mortes' =
+			CALCULATE(
+				SUM(firearm_deaths_by_intent[deaths]),
+				firearm_deaths_by_intent[sex] = "All",
+				firearm_deaths_by_intent[age_group] = "All ages",
+				firearm_deaths_by_intent[race_ethnicity] = "All"
+			)
+		formatString: #,##0
+		displayFolder: 08. Histórico (1999-2025)
+		lineageTag: a1000901-0000-4000-8000-000000000001
+
+	/// Série histórica nacional (1999-2025) - Taxa bruta por 100 mil
+	measure 'Historico Nacional Taxa Bruta' =
+			CALCULATE(
+				AVERAGE(firearm_deaths_by_intent[crude_rate]),
+				firearm_deaths_by_intent[sex] = "All",
+				firearm_deaths_by_intent[age_group] = "All ages",
+				firearm_deaths_by_intent[race_ethnicity] = "All"
+			)
+		formatString: 0.00
+		displayFolder: 08. Histórico (1999-2025)
+		lineageTag: a1000902-0000-4000-8000-000000000001
+
+	/// Série histórica nacional (1999-2025) - Participação % por intenção
+	measure 'Historico Participacao (%)' =
+			CALCULATE(
+				AVERAGE(firearm_deaths_by_intent[share_of_firearm_deaths_pct]),
+				firearm_deaths_by_intent[sex] = "All",
+				firearm_deaths_by_intent[age_group] = "All ages",
+				firearm_deaths_by_intent[race_ethnicity] = "All"
+			) / 100
+		formatString: 0.0%
+		displayFolder: 08. Histórico (1999-2025)
+		lineageTag: a1000903-0000-4000-8000-000000000001
+
+	/// Série histórica nacional (1999-2025) - Suicídios por arma de fogo
+	measure 'Historico Suicidios (1999-2025)' =
+			CALCULATE(
+				SUM(firearm_deaths_by_intent[deaths]),
+				firearm_deaths_by_intent[intent] = "Suicide",
+				firearm_deaths_by_intent[sex] = "All",
+				firearm_deaths_by_intent[age_group] = "All ages",
+				firearm_deaths_by_intent[race_ethnicity] = "All"
+			)
+		formatString: #,##0
+		displayFolder: 08. Histórico (1999-2025)
+		lineageTag: a1000904-0000-4000-8000-000000000001
+
+	/// Série histórica nacional (1999-2025) - Homicídios por arma de fogo
+	measure 'Historico Homicidios (1999-2025)' =
+			CALCULATE(
+				SUM(firearm_deaths_by_intent[deaths]),
+				firearm_deaths_by_intent[intent] = "Homicide",
+				firearm_deaths_by_intent[sex] = "All",
+				firearm_deaths_by_intent[age_group] = "All ages",
+				firearm_deaths_by_intent[race_ethnicity] = "All"
+			)
+		formatString: #,##0
+		displayFolder: 08. Histórico (1999-2025)
+		lineageTag: a1000905-0000-4000-8000-000000000001
+
+	/// Série histórica nacional (1999-2025) - Total de mortes (All intents)
+	measure 'Historico Total Mortes (1999-2025)' =
+			CALCULATE(
+				SUM(firearm_deaths_by_intent[deaths]),
+				firearm_deaths_by_intent[intent] = "All intents",
+				firearm_deaths_by_intent[sex] = "All",
+				firearm_deaths_by_intent[age_group] = "All ages",
+				firearm_deaths_by_intent[race_ethnicity] = "All"
+			)
+		formatString: #,##0
+		displayFolder: 08. Histórico (1999-2025)
+		lineageTag: a1000906-0000-4000-8000-000000000001
+
+	column _
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a1000002-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: _
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [_ = Int64.Type], {{1}})
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,130 @@
+table firearm_death_rates_provisional_quarterly
+	lineageTag: 6b4ca1f5-2d8e-4157-b6b3-e5c435400dd0
+
+	column year_quarter
+		dataType: string
+		lineageTag: e7e7bacc-6654-4cc0-b7df-d12adf4a1309
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6046f33b-1a0a-46f6-8d01-cd82b662907f
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: d4a79ae0-2d09-4d09-aba1-a6eb872a0c67
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_end
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e04d4266-081e-47f9-bf0e-f05d2780b284
+		summarizeBy: none
+		sourceColumn: period_end
+
+		variation Variation
+			isDefault
+			relationship: 171df6bf-8f70-4577-8561-158bc523a05e
+			defaultHierarchy: LocalDateTable_faccbeb1-f77e-449b-ab5e-c4e2d9b016b4.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column time_period
+		dataType: string
+		lineageTag: 71137e1a-d236-412a-ac77-392b4ff81b23
+		summarizeBy: none
+		sourceColumn: time_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column rate_type
+		dataType: string
+		lineageTag: e05d8408-47bb-4d56-92a0-564b7ed87737
+		summarizeBy: none
+		sourceColumn: rate_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_type
+		dataType: string
+		lineageTag: 69ce9de2-f987-4df7-ada0-68e7bc9905a3
+		summarizeBy: none
+		sourceColumn: group_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column group
+		dataType: string
+		lineageTag: 5acc278d-0987-484e-b2d6-0edae99c3b84
+		summarizeBy: none
+		sourceColumn: group
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_abbr
+		dataType: string
+		lineageTag: 9c1f1920-c714-4dba-be81-3db7543c51ec
+		summarizeBy: none
+		sourceColumn: state_abbr
+
+		annotation SummarizationSetBy = Automatic
+
+	column rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: 113c8078-9794-43f9-8f16-86f23852fab3
+		summarizeBy: average
+		sourceColumn: rate
+
+		annotation SummarizationSetBy = User
+
+	column state_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: e9883fe8-8d9a-4e89-9990-bdd38e8017b0
+		summarizeBy: none
+		sourceColumn: state_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_provisional
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9798fc88-5759-42cc-955d-62faf8312849
+		summarizeBy: none
+		sourceColumn: is_provisional
+
+		annotation SummarizationSetBy = Automatic
+
+	partition firearm_death_rates_provisional_quarterly = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\55619\Desktop\Trabalho_Final-BI2\data\firearm_death_rates_provisional_quarterly.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{
+				        {"year_quarter", type text}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"period_end", type date},
+				        {"time_period", type text}, {"rate_type", type text}, {"group_type", type text}, {"group", type text},
+				        {"state_abbr", type text}, {"rate", type number}, {"state_rank", Int64.Type}, {"is_provisional", type logical}
+				    }, "en-US")
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,152 @@
+table firearm_deaths_by_intent
+	lineageTag: 8193eeaf-6eb5-4c4d-a64f-9acf4b9ca519
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: ab5b1fb8-4385-488a-9433-b2b9b5c27cb4
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column intent
+		dataType: string
+		lineageTag: 1b03a099-044e-42be-ba09-8d90a1990bbe
+		summarizeBy: none
+		sourceColumn: intent
+
+		annotation SummarizationSetBy = Automatic
+
+	column intent_pt
+		dataType: string
+		lineageTag: c1000001-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: intent_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column sex
+		dataType: string
+		lineageTag: 90efe9f1-12f0-4bc9-bf41-ab13db6e06ef
+		summarizeBy: none
+		sourceColumn: sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: be924fe4-f976-4bc2-a247-b2d47bf10421
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column race_ethnicity
+		dataType: string
+		lineageTag: 4074d8e4-9e52-483c-9011-83cb8786aab9
+		summarizeBy: none
+		sourceColumn: race_ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column deaths
+		dataType: int64
+		formatString: #,##0
+		lineageTag: be301fc5-bf1a-4821-8ad5-1139c418eb10
+		summarizeBy: sum
+		sourceColumn: deaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column population
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 3594c030-14c0-4844-9f2c-98a7165af24e
+		summarizeBy: sum
+		sourceColumn: population
+
+		annotation SummarizationSetBy = Automatic
+
+	column crude_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9ae42bf2-2371-44ef-bc72-b7ae890711ec
+		summarizeBy: average
+		sourceColumn: crude_rate
+
+		annotation SummarizationSetBy = User
+
+	column age_adjusted_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: edd3f246-3fc1-41bf-93d7-c131c9d12d20
+		summarizeBy: average
+		sourceColumn: age_adjusted_rate
+
+		annotation SummarizationSetBy = User
+
+	column age_adjusted_rate_lower_ci
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3c9b27c0-42ac-460c-8469-899fdbbbd3a6
+		summarizeBy: average
+		sourceColumn: age_adjusted_rate_lower_ci
+
+		annotation SummarizationSetBy = User
+
+	column age_adjusted_rate_upper_ci
+		dataType: double
+		formatString: 0.00
+		lineageTag: c27e67f3-39f7-4329-afee-32c65438e782
+		summarizeBy: average
+		sourceColumn: age_adjusted_rate_upper_ci
+
+		annotation SummarizationSetBy = User
+
+	column share_of_firearm_deaths_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: c910cb19-54f7-493a-922f-802ab0c62a70
+		summarizeBy: average
+		sourceColumn: share_of_firearm_deaths_pct
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: 1efba7db-e9fa-44d7-a12a-a638e9c7ba7c
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_provisional
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5db7b983-2cb4-45df-9546-013360d421d7
+		summarizeBy: none
+		sourceColumn: is_provisional
+
+		annotation SummarizationSetBy = Automatic
+
+	partition firearm_deaths_by_intent = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\55619\Desktop\Trabalho_Final-BI2\data\firearm_deaths_by_intent.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{
+				        {"year", Int64.Type}, {"intent", type text}, {"sex", type text}, {"age_group", type text}, {"race_ethnicity", type text},
+				        {"deaths", Int64.Type}, {"population", Int64.Type}, {"crude_rate", type number}, {"age_adjusted_rate", type number},
+				        {"age_adjusted_rate_lower_ci", type number}, {"age_adjusted_rate_upper_ci", type number},
+				        {"share_of_firearm_deaths_pct", type number}, {"source", type text}, {"is_provisional", type logical}
+				    }, "en-US"),
+				    #"Intent PT Adicionado" = Table.AddColumn(#"Tipo Alterado", "intent_pt", each if [intent] = "All intents" then "Todas as intenções" else if [intent] = "Suicide" then "Suicídio" else if [intent] = "Homicide" then "Homicídio" else if [intent] = "Unintentional" then "Acidental" else if [intent] = "Legal intervention / war" then "Intervenção legal" else if [intent] = "Undetermined" then "Indeterminada" else "Outras intenções", type text)
+				in
+				    #"Intent PT Adicionado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

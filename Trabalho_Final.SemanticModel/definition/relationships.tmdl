@@ -1,0 +1,13 @@
+relationship 171df6bf-8f70-4577-8561-158bc523a05e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: firearm_death_rates_provisional_quarterly.period_end
+	toColumn: LocalDateTable_faccbeb1-f77e-449b-ab5e-c4e2d9b016b4.Date
+
+relationship c1000001-0000-4000-8000-000000000001
+	fromColumn: fato_deaths_state_year.state_abbr
+	toColumn: dim_estados.state_abbr
+
+relationship c1000002-0000-4000-8000-000000000001
+	fromColumn: fato_deaths_state_year.period
+	toColumn: dim_periodo.period
+

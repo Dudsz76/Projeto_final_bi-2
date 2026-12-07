@@ -1,0 +1,78 @@
+table dim_periodo
+	lineageTag: b1000001-0000-4000-8000-000000000001
+
+	column period
+		dataType: string
+		isKey
+		lineageTag: b1000002-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b1000003-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_provisional
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b1000004-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: is_provisional
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_order
+		dataType: int64
+		formatString: 0
+		lineageTag: b1000005-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_label
+		dataType: string
+		lineageTag: b1000006-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: period_label
+		sortByColumn: period_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_dado
+		dataType: string
+		lineageTag: b1000007-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: tipo_dado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_periodo = m
+		mode: import
+		queryGroup: 'Mortes por estado'
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\55619\Desktop\Trabalho_Final-BI2\data\firearm_deaths_state_year.csv"),[Delimiter=",", Columns=28, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Colunas Selecionadas" = Table.SelectColumns(#"Cabeçalhos Promovidos",{"period", "year", "is_provisional"}),
+				    #"Duplicadas Removidas" = Table.Distinct(#"Colunas Selecionadas", {"period"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Duplicadas Removidas",{{"period", type text}, {"year", Int64.Type}, {"is_provisional", type logical}}, "en-US"),
+				    #"Ordem Adicionada" = Table.AddColumn(#"Tipo Alterado", "period_order", each if [period] = "2019" then 1 else if [period] = "2020" then 2 else if [period] = "2021" then 3 else if [period] = "2022" then 4 else if [period] = "2023" then 5 else if [period] = "2024" then 6 else 7, Int64.Type),
+				    #"Label Adicionada" = Table.AddColumn(#"Ordem Adicionada", "period_label", each if [period] = "TTM July, 2025 to June, 2026" then "TTM 25-26*" else [period], type text),
+				    #"Tipo Dado Adicionado" = Table.AddColumn(#"Label Adicionada", "tipo_dado", each if [is_provisional] then "Provisório (TTM)" else "Definitivo", type text)
+				in
+				    #"Tipo Dado Adicionado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

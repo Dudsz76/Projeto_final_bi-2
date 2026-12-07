@@ -1,0 +1,73 @@
+table dim_estados
+	lineageTag: 5c8354d7-7c48-4117-8495-b77dcee20a47
+
+	column state_abbr
+		dataType: string
+		isKey
+		lineageTag: 0bd4bd9e-ac5c-4778-a696-1898a8053c4f
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state_abbr
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 49bb83bc-46a0-4ba1-8be4-3c2cf972c96e
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_fips
+		dataType: int64
+		formatString: 0
+		lineageTag: d3941e93-2db7-4b7c-bca2-c281a955d72c
+		summarizeBy: none
+		sourceColumn: state_fips
+
+		annotation SummarizationSetBy = Automatic
+
+	column census_region
+		dataType: string
+		lineageTag: 3b8b1112-f941-4d19-8a3f-bc72b04342e4
+		summarizeBy: none
+		sourceColumn: census_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column census_division
+		dataType: string
+		lineageTag: d4fc00b7-3c7a-4c3e-91f4-9462991ad933
+		summarizeBy: none
+		sourceColumn: census_division
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao_pt
+		dataType: string
+		lineageTag: 9f412a1e-8c43-4e20-b6f2-1d8a34c95101
+		summarizeBy: none
+		sourceColumn: regiao_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_estados = m
+		mode: import
+		queryGroup: 'Mortes por estado'
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\55619\Desktop\Trabalho_Final-BI2\data\firearm_deaths_state_year.csv"),[Delimiter=",", Columns=28, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Colunas Selecionadas" = Table.SelectColumns(#"Cabeçalhos Promovidos",{"state_abbr", "state", "state_fips", "census_region", "census_division"}),
+				    #"Duplicadas Removidas" = Table.Distinct(#"Colunas Selecionadas", {"state_abbr"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Duplicadas Removidas",{{"state_abbr", type text}, {"state", type text}, {"state_fips", Int64.Type}, {"census_region", type text}, {"census_division", type text}}, "en-US"),
+				    #"Regiao PT Adicionada" = Table.AddColumn(#"Tipo Alterado", "regiao_pt", each if [census_region] = "South" then "Sul" else if [census_region] = "West" then "Oeste" else if [census_region] = "Midwest" then "Centro-Oeste" else if [census_region] = "Northeast" then "Nordeste" else [census_region], type text)
+				in
+				    #"Regiao PT Adicionada"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,29 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Mortes por estado'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["_Medidas","dim_estados","dim_periodo","fato_deaths_state_year","firearm_deaths_by_intent","firearm_death_rates_provisional_quarterly"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Medidas
+ref table dim_estados
+ref table dim_periodo
+ref table fato_deaths_state_year
+ref table firearm_deaths_by_intent
+ref table firearm_death_rates_provisional_quarterly
+ref table DateTableTemplate_b37ad37c-4ac4-45d8-ac6e-c856a6de753b
+ref table LocalDateTable_faccbeb1-f77e-449b-ab5e-c4e2d9b016b4
+
+ref cultureInfo pt-BR
+

@@ -1,0 +1,252 @@
+table fato_deaths_state_year
+	lineageTag: 5460994a-a999-4a4d-9186-9620652e3584
+
+	column period
+		dataType: string
+		lineageTag: 0cbe2dc0-b92c-4cf9-85f8-a28a0ca558d0
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ae77bed-0a8a-4ccf-b380-b7699e600a58
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_provisional
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 899a7b2d-60ad-4b60-9a6e-6f2bb02246e7
+		summarizeBy: none
+		sourceColumn: is_provisional
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_abbr
+		dataType: string
+		lineageTag: e7cbcea1-9164-4376-b45c-c8c25b8ba3e9
+		summarizeBy: none
+		sourceColumn: state_abbr
+
+		annotation SummarizationSetBy = Automatic
+
+	column firearm_deaths
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f1000001-0000-4000-8000-000000000001
+		summarizeBy: sum
+		sourceColumn: firearm_deaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column firearm_suicides
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f1000002-0000-4000-8000-000000000001
+		summarizeBy: sum
+		sourceColumn: firearm_suicides
+
+		annotation SummarizationSetBy = Automatic
+
+	column firearm_homicides
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f1000003-0000-4000-8000-000000000001
+		summarizeBy: sum
+		sourceColumn: firearm_homicides
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_firearm_deaths
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f1000004-0000-4000-8000-000000000001
+		summarizeBy: sum
+		sourceColumn: other_firearm_deaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column all_suicides
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f1000005-0000-4000-8000-000000000001
+		summarizeBy: sum
+		sourceColumn: all_suicides
+
+		annotation SummarizationSetBy = Automatic
+
+	column all_homicides
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f1000006-0000-4000-8000-000000000001
+		summarizeBy: sum
+		sourceColumn: all_homicides
+
+		annotation SummarizationSetBy = Automatic
+
+	column population_est
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f1000007-0000-4000-8000-000000000001
+		summarizeBy: sum
+		sourceColumn: population_est
+
+		annotation SummarizationSetBy = Automatic
+
+	column firearm_death_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: f1000008-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: firearm_death_rate
+
+		annotation SummarizationSetBy = User
+
+	column firearm_suicide_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: f1000009-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: firearm_suicide_rate
+
+		annotation SummarizationSetBy = User
+
+	column firearm_homicide_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: f1000010-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: firearm_homicide_rate
+
+		annotation SummarizationSetBy = User
+
+	column all_suicide_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: f1000011-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: all_suicide_rate
+
+		annotation SummarizationSetBy = User
+
+	column all_homicide_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: f1000012-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: all_homicide_rate
+
+		annotation SummarizationSetBy = User
+
+	column suicide_share_of_firearm_deaths_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: f1000013-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: suicide_share_of_firearm_deaths_pct
+
+		annotation SummarizationSetBy = User
+
+	column firearm_share_of_suicides_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: f1000014-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: firearm_share_of_suicides_pct
+
+		annotation SummarizationSetBy = User
+
+	column firearm_share_of_homicides_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: f1000015-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: firearm_share_of_homicides_pct
+
+		annotation SummarizationSetBy = User
+
+	column rank_firearm_death_rate
+		dataType: int64
+		formatString: 0
+		lineageTag: f1000016-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: rank_firearm_death_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column firearm_deaths_2019
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f1000017-0000-4000-8000-000000000001
+		summarizeBy: sum
+		sourceColumn: firearm_deaths_2019
+
+		annotation SummarizationSetBy = Automatic
+
+	column firearm_death_rate_2019
+		dataType: double
+		formatString: 0.00
+		lineageTag: f1000018-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: firearm_death_rate_2019
+
+		annotation SummarizationSetBy = User
+
+	column rate_change_vs_2019
+		dataType: double
+		formatString: +0.0;-0.0;0.0
+		lineageTag: f1000019-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: rate_change_vs_2019
+
+		annotation SummarizationSetBy = User
+
+	column rate_change_vs_2019_pct
+		dataType: double
+		formatString: +0.0;-0.0;0.0
+		lineageTag: f1000020-0000-4000-8000-000000000001
+		summarizeBy: average
+		sourceColumn: rate_change_vs_2019_pct
+
+		annotation SummarizationSetBy = User
+
+	column suppressed_measures
+		dataType: string
+		lineageTag: f1000021-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: suppressed_measures
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_deaths_state_year = m
+		mode: import
+		queryGroup: 'Mortes por estado'
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\55619\Desktop\Trabalho_Final-BI2\data\firearm_deaths_state_year.csv"),[Delimiter=",", Columns=28, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Cabeçalhos Promovidos",{"state", "state_fips", "census_region", "census_division"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas",{
+				        {"period", type text}, {"year", Int64.Type}, {"is_provisional", type logical}, {"state_abbr", type text},
+				        {"firearm_deaths", Int64.Type}, {"firearm_suicides", Int64.Type}, {"firearm_homicides", Int64.Type},
+				        {"all_suicides", Int64.Type}, {"all_homicides", Int64.Type}, {"other_firearm_deaths", Int64.Type},
+				        {"firearm_death_rate", type number}, {"firearm_suicide_rate", type number}, {"firearm_homicide_rate", type number},
+				        {"all_suicide_rate", type number}, {"all_homicide_rate", type number}, {"suppressed_measures", type text},
+				        {"suicide_share_of_firearm_deaths_pct", type number}, {"firearm_share_of_suicides_pct", type number},
+				        {"firearm_share_of_homicides_pct", type number}, {"rank_firearm_death_rate", Int64.Type},
+				        {"firearm_deaths_2019", Int64.Type}, {"firearm_death_rate_2019", type number},
+				        {"rate_change_vs_2019", type number}, {"rate_change_vs_2019_pct", type number}
+				    }, "en-US"),
+				    #"Populacao Estimada Adicionada" = Table.AddColumn(#"Tipo Alterado", "population_est", each if [firearm_deaths] <> null and [firearm_death_rate] <> null and [firearm_death_rate] > 0 then Int64.From(Number.Round(([firearm_deaths] / [firearm_death_rate]) * 100000, 0)) else null, Int64.Type)
+				in
+				    #"Populacao Estimada Adicionada"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 40,
+            "y": 40
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "a1000001-0000-4000-8000-000000000001",
+          "size": {
+            "height": 220,
+            "width": 240
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 340,
+            "y": 40
+          },
+          "nodeIndex": "dim_estados",
+          "nodeLineageTag": "5c8354d7-7c48-4117-8495-b77dcee20a47",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 340,
+            "y": 280
+          },
+          "nodeIndex": "dim_periodo",
+          "nodeLineageTag": "b1000001-0000-4000-8000-000000000001",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 650,
+            "y": 100
+          },
+          "nodeIndex": "fato_deaths_state_year",
+          "nodeLineageTag": "5460994a-a999-4a4d-9186-9620652e3584",
+          "size": {
+            "height": 300,
+            "width": 250
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 980,
+            "y": 40
+          },
+          "nodeIndex": "firearm_deaths_by_intent",
+          "nodeLineageTag": "8193eeaf-6eb5-4c4d-a64f-9acf4b9ca519",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 980,
+            "y": 380
+          },
+          "nodeIndex": "firearm_death_rates_provisional_quarterly",
+          "nodeLineageTag": "6b4ca1f5-2d8e-4157-b6b3-e5c435400dd0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 80,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}
