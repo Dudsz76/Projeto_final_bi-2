@@ -6,20 +6,17 @@ Projeto de Business Intelligence desenvolvido no **Power BI Desktop** utilizando
 
 ## Capturas de Tela do Dashboard
 
-> Substitua os caminhos abaixo pelas imagens capturadas no Power BI Desktop (ou arraste as imagens diretamente para o editor do GitHub). Recomenda-se salvar os prints na pasta `docs/images/`.
-
 ### 1. Visão Executiva (5 KPIs & 2 OKRs)
-![Visão Executiva](docs/images/01-visao-executiva.png)
-<!-- Caso prefira colar a imagem direto no GitHub, substitua a linha acima pela URL gerada pelo upload -->
+![Visão Executiva](docs/images/Visao_Executiva.png)
 
 ### 2. Disparidade & Tendência Estadual (OKR 1 — KPI 4 e KPI 5)
-![Disparidade e YoY - OKR 1](docs/images/02-disparidade-yoy-okr1.png)
+![Disparidade e YoY - OKR 1](docs/images/Diparidade_&_YOY.png)
 
 ### 3. Suicídios vs Homicídios (OKR 2 — KPI 2 e KPI 3)
-![Suicídios vs Homicídios - OKR 2](docs/images/03-suicidios-homicidios-okr2.png)
+![Suicídios vs Homicídios - OKR 2](docs/images/Suicidios_Vs_Homicidios.png)
 
 ### 4. Drill-Down Estadual
-![Drill-Down Estadual](docs/images/04-drill-down-estadual.png)
+![Drill-Down Estadual](docs/images/Drill_down.png)
 
 ### 5. Diagrama do Modelo Semântico (Star Schema)
 ![Modelo Semântico](docs/images/05-modelo-semantico.png)
