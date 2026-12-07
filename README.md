@@ -19,7 +19,7 @@ Projeto de Business Intelligence desenvolvido no **Power BI Desktop** utilizando
 ![Drill-Down Estadual](docs/images/Drill_down.png)
 
 ### 5. Diagrama do Modelo Semântico (Star Schema)
-![Modelo Semântico](docs/images/05-modelo-semantico.png)
+![Modelo Semântico](StarSchema.png)
 
 ---
 
